@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seyyar Telefon Doktoru</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<meta name="description" content="İzmir’de telefon tamiri: ekran değişimi, batarya değişimi, yazılım sorunları ve daha fazlası. Hızlı ve güvenilir hizmet.">
+<meta name="keywords" content="telefon tamiri, ekran değişimi, batarya değişimi, İzmir telefon tamiri">
+<style>
+:root {
+    --ana:#0d3b66;
+    --ikinci:#faa916;
+    --vurgulu:#f4d35e;
+    --arkaplan:#f0f0f0;
+    --yazi:#333;
+}
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--arkaplan); color: var(--yazi); }
+header {
+    background-color: var(--ana);
+    padding:20px 0;
+    text-align:center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top:0;
+    z-index:1000;
+}
+header h1 { color:white; margin:0; font-size:2rem; letter-spacing:1px; text-shadow:1px 1px 2px rgba(0,0,0,0.3);}
+nav { margin-top:10px; }
+nav button {
+    background:none; border:none; color:white; margin:0 12px; font-weight:bold;
+    font-size:1rem; cursor:pointer; transition:0.3s; padding:8px 12px; border-radius:4px;
+}
+nav button:hover, nav button.active { color: var(--vurgulu); background:rgba(255,255,255,0.1); transform: scale(1.05); }
+.container { max-width:900px; margin:auto; padding:25px; background:white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-radius:8px; margin-top:20px; }
+button, .btn {
+    background-color: var(--ikinci);
+    color:white;
+    border:none; border-radius:8px;
+    padding:12px 25px; font-size:1rem; cursor:pointer;
+    transition:0.3s;
+    text-decoration:none; margin-top:10px;
+    display:inline-block;
+}
+button:hover, .btn:hover { background-color: var(--vurgulu); color:#000; transform:scale(1.05); box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+footer { background-color: var(--ana); color:white; text-align:center; padding:18px 0; margin-top:25px; box-shadow: 0 -4px 8px rgba(0,0,0,0.1); }
+footer a.social { color:white; text-decoration:none; }
+footer a.social:hover { text-decoration:underline; }
+ul { padding-left: 20px; }
+ul li { margin-bottom:8px; }
+.hero-img { width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin:15px 0; }
+@media(max-width:600px){ nav button { display:block; margin:8px 0; } }
+</style>
+</head>
+<body onload="showPage('anasayfa')">
+
+<header>
+    <h1>Seyyar Telefon Doktoru</h1>
+    <nav>
+        <button onclick="showPage('anasayfa')" id="btn-anasayfa">Ana Sayfa</button>
+        <button onclick="showPage('hakkimda')" id="btn-hakkimda">Hakkımda</button>
+        <button onclick="showPage('hizmetler')" id="btn-hizmetler">Hizmetler</button>
+        <button onclick="showPage('iletisim')" id="btn-iletisim">İletişim</button>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="anasayfa" aria-label="Ana Sayfa">
+        <h2>Telefon Tamirinde Güvenilir Hizmet</h2>
+        <p>İzmir’de telefonlarınız için hızlı ve profesyonel çözümler sunuyorum. Ekran değişimi, batarya değişimi, yazılım sorunları ve daha fazlası...</p>
+        <img src="repair.jpg" alt="Telefon tamiri" class="hero-img">
+        <a role="button" class="btn" href="tel:+905071774010">Hemen Ara</a>
+    </section>
+
+    <section id="hakkimda" style="display:none;" aria-label="Hakkımda">
+        <h2>Seyyar Telefon Doktoru Kimdir?</h2>
+        <p>Telefon tamiri konusunda özenli ve güvenilir bir hizmet sunuyorum. Müşteri memnuniyetini her zaman öncelikli tutuyorum ve sorunlarınıza yerinde çözüm üretiyorum.</p>
+        <a role="button" class="btn" href="tel:+905071774010">Beni Ara</a>
+    </section>
+
+    <section id="hizmetler" style="display:none;" aria-label="Hizmetler">
+        <h2>Hizmetler</h2>
+        <ul>
+            <li>Ekran değişimi</li>
+            <li>Batarya değişimi</li>
+            <li>Şarj soketi tamiri</li>
+            <li>Yazılım yükleme ve sorun giderme</li>
+            <li>Kamera değişimi</li>
+        </ul>
+        <a role="button" class="btn" href="tel:+905071774010">Hemen Ara</a>
+    </section>
+
+    <section id="iletisim" style="display:none;" aria-label="İletişim">
+        <h2>Bana Ulaşın</h2>
+        <p>Telefon: <a class="btn" role="button" href="tel:+905071774010">+90 507 177 40 10</a></p>
+        <p>Konum: İzmir</p>
+        <a role="button" class="btn" onclick="openLocation()">Konumu Aç</a>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2025 Seyyar Telefon Doktoru</p>
+    <p>📍 İzmir | 📞 <a href="tel:+905071774010" style="color:white;">+90 507 177 40 10</a></p>
+    <p>
+        <a href="#" class="social">Instagram</a> | 
+        <a href="#" class="social">Facebook</a>
+    </p>
+</footer>
+
+<script>
+function showPage(pageId){
+    const pages=['anasayfa','hakkimda','hizmetler','iletisim'];
+    pages.forEach(p => {
+        document.getElementById(p).style.display=(p===pageId)?'block':'none';
+        document.getElementById('btn-'+p).classList.remove('active');
+    });
+    document.getElementById('btn-'+pageId).classList.add('active');
+}
+function openLocation(){
+    window.open("https://www.google.com/maps?q=İzmir","_blank");
+}
+</script>
+</body>
+</html>
